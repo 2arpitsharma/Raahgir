@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Raahgir</title>
+<meta name="claude:search" content="Website for Raahgir, a QR code that lets people contact a vehicle or item owner without seeing their phone number. Covers parking, breakdowns, accidents, lost belongings and theft, in English with some Hindi. Has a tap-through example of what a scanner sees.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* layout: plain header, two-column hero with a scan example, then steps, uses, privacy, FAQ */
+:root{--bg:#f7f9fc;--card:#fff;--fg:#14233b;--muted:#4f5f78;--line:#d8e0ec;--blue:#14467a;--onblue:#fff;--amber:#f2b01e;--onamber:#1d1600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1624;--card:#162235;--fg:#e8eef8;--muted:#a7b5cc;--line:#2a3a55;--blue:#1d5594;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1624;--card:#162235;--fg:#e8eef8;--muted:#a7b5cc;--line:#2a3a55;--blue:#1d5594;color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 Mukta,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}
+h2{font-size:1.7rem;margin-bottom:20px}
+h3{font-size:1.15rem}
+p{margin:8px 0}
+.hi{color:var(--muted)}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-block:12px}
+.logo{font-size:1.5rem;font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+nav a{color:var(--fg);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+section{padding-block:48px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid>*,.hero>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.btn{display:inline-block;background:var(--amber);color:var(--onamber);font-weight:800;padding:12px 22px;border-radius:6px;text-decoration:none;margin-top:12px}
+.tag{background:var(--card);border:3px solid var(--amber);border-radius:12px;padding:20px}
+.top{display:flex;gap:16px;align-items:center}
+svg.qr{flex:none;background:#fff;border-radius:4px;padding:6px}
+.opts{display:grid;gap:8px;margin-top:14px}
+button{font:inherit;text-align:left;cursor:pointer;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+button[aria-pressed="true"]{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#reply{min-height:3.2em;margin-top:12px}
+.band{background:var(--blue);color:var(--onblue)}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s}
+ol li:before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--onamber);font-weight:800;margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted)}
+nav a.btn{color:var(--onamber)}
+.btn.sm{margin:0;padding:6px 14px}
+.btn.alt{background:transparent;color:var(--fg);border:2px solid var(--line);padding:10px 20px}
+.plan{display:flex;flex-direction:column;gap:6px}
+.plan.best{border:3px solid var(--amber)}
+.price{font-size:2.2rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.plan ul{margin:0;padding-left:20px;flex:1}
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:4px;font-weight:600}
+input,select{font:inherit;width:100%;box-sizing:border-box;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px}
+legend{font-weight:600;padding:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input,fieldset input{width:auto;margin-top:6px}
+fieldset label{display:flex;gap:6px;align-items:center}
+fieldset input{margin:0}
+form button{background:var(--amber);color:var(--onamber);border:0;font-weight:800;text-align:center}
+@media (max-width:760px){.hero,.grid{grid-template-columns:1fr}section{padding-block:36px}}
+</style></head><body>
+
+<header><div class="w"><div class="logo">Raahgir <span class="hi" lang="hi">राहगीर</span></div>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#uses">Uses</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn sm" href="#signup">Get your QR</a></nav></div></header>
+
+<main>
+<section><div class="w hero">
+<div>
+<h1>Scan the QR. Reach the owner. Keep numbers private.</h1>
+<p lang="hi" style="font-size:1.3rem;font-weight:600">स्कैन करें, संपर्क करें। आपका नंबर छिपा रहता है।</p>
+<p>Put a Raahgir QR on your vehicle or belongings. When something comes up, anyone can contact you or your emergency contacts without seeing your phone number.</p>
+<a class="btn" href="#signup">Get your QR</a> <a class="btn alt" href="#pricing">See prices</a>
+</div>
+<div class="tag">
+<div class="top">
+<svg class="qr" width="96" height="96" viewBox="0 0 11 11" role="img" aria-label="Sample QR code, for illustration only"><path fill="#14233b" d="M0 0h4v4H0zM7 0h4v4H7zM0 7h4v4H0zM5 1h1v2H5zM5 5h2v1H5zM1 5h2v1H1zM8 5h1v2H8zM10 6h1v2h-1zM5 8h1v3H5zM7 7h2v2H7zM9 10h2v1H9z"/><path fill="#fff" d="M1 1h2v2H1zM8 1h2v2H8zM1 8h2v2H1z"/></svg>
+<div><h3>Scan to contact owner</h3><p class="hi" lang="hi">मालिक से संपर्क के लिए स्कैन करें</p></div>
+</div>
+<p><strong>Try an example:</strong> what is the problem?</p>
+<div class="opts">
+<button type="button" aria-pressed="false" data-m="Example: “Your vehicle is blocking the way. Please move it.”">Vehicle is blocking the way</button>
+<button type="button" aria-pressed="false" data-m="Example: “Your vehicle lights are still on.”">Lights are left on</button>
+<button type="button" aria-pressed="false" data-m="Example: the scanner can contact you or your emergency contacts. In an emergency, also call 112.">There has been an accident</button>
+</div>
+<p id="reply" aria-live="polite" class="hi">This is a demo. Nothing is sent.</p>
+</div>
+</div></section>
+
+<section class="band" id="how"><div class="w">
+<h2>How it works · <span lang="hi">कैसे काम करता है</span></h2>
+<ol class="grid">
+<li><h3>Place your QR</h3><p>Stick it on your car, bike, bag or other item.</p></li>
+<li><h3>Someone scans it</h3><p>Any smartphone camera works. No app is required.</p></li>
+<li><h3>They reach you</h3><p>They see only the contact options you have allowed. Your number stays hidden.</p></li>
+</ol>
+</div></section>
+
+<section id="uses"><div class="w">
+<h2>When Raahgir helps · <span lang="hi">कब काम आता है</span></h2>
+<div class="grid">
+<div class="card"><h3>Blocked or no-parking spot</h3><p>Someone can ask you to move your vehicle without seeing your number.</p><p class="hi" lang="hi">गाड़ी हटाने के लिए सूचना</p></div>
+<div class="card"><h3>Lights on and minor issues</h3><p>A passerby can let you know quickly.</p><p class="hi" lang="hi">लाइट खुली रह गई?</p></div>
+<div class="card"><h3>Accident contact help</h3><p>A bystander can reach you or your emergency contacts.</p><p class="hi" lang="hi">दुर्घटना में परिवार को खबर</p></div>
+<div class="card"><h3>Roadside breakdown</h3><p>A bystander can contact you. Raahgir does not send mechanics or towing.</p><p class="hi" lang="hi">रास्ते में गाड़ी खराब</p></div>
+<div class="card"><h3>Lost belongings</h3><p>Whoever finds your item can tell you, without needing your number.</p><p class="hi" lang="hi">खोया सामान वापस पाने में मदद</p></div>
+<div class="card"><h3>Vehicle theft support</h3><p>A person who notices your vehicle and scans it can alert you. Report theft to the police too.</p><p class="hi" lang="hi">चोरी की स्थिति में सूचना</p></div>
+</div>
+</div></section>
+
+<section id="privacy"><div class="w">
+<h2>Your number stays yours · <span lang="hi">आपकी निजता</span></h2>
+<div class="grid">
+<div class="card"><h3>Number privacy</h3><p>The person scanning never sees your phone number.</p></div>
+<div class="card"><h3>Your choice</h3><p>Only the contact options you allow are shown.</p></div>
+<div class="card"><h3>Quick connection</h3><p>The scanner can try you or your emergency contacts right away.</p></div>
+</div>
+</div></section>
+
+<section id="pricing"><div class="w">
+<h2>Pricing · <span lang="hi">कीमत</span></h2>
+<div class="grid">
+<div class="card plan "><h3>Digital <span class="hi" lang="hi">डिजिटल</span></h3><div class="price">₹99</div><div class="hi">One time. Print it yourself.</div><ul><li>1 digital QR tag</li><li>Message alerts to the owner</li><li>Your number stays hidden</li></ul><a class="btn" href="#signup" data-plan="digital">Get your QR</a></div>
+<div class="card plan best"><strong>Recommended</strong><h3>Plus <span class="hi" lang="hi">प्लस</span></h3><div class="price">₹299</div><div class="hi">First year, then ₹149 a year</div><ul><li>2 weatherproof stickers for 1 vehicle</li><li>Private calls and message alerts</li><li>Emergency contacts</li><li>Fair use limit on calls</li></ul><a class="btn" href="#signup" data-plan="plus">Get your QR</a></div>
+<div class="card plan "><h3>Family <span class="hi" lang="hi">परिवार</span></h3><div class="price">₹699</div><div class="hi">First year, then ₹349 a year</div><ul><li>5 tags for vehicles and bags</li><li>Everything in Plus</li><li>Covers several family members</li><li>Fair use limit on calls</li></ul><a class="btn" href="#signup" data-plan="family">Get your QR</a></div>
+</div>
+<p class="hi">Launch prices. Final charges, taxes and delivery are confirmed before payment.</p>
+</div></section>
+
+<section id="signup"><div class="w">
+<h2>Get your QR · <span lang="hi">अपना QR पाएँ</span></h2>
+<form id="f">
+<label>Name · नाम<input id="name" name="name" autocomplete="name" required></label>
+<fieldset><legend>Sign up with</legend><label><input type="radio" name="via" value="mobile" checked> Mobile number</label><label><input type="radio" name="via" value="email"> Email</label></fieldset>
+<label><span id="cl">Mobile number (10 digits)</span><input id="contact" name="contact" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" required></label>
+<label>Plan<select id="plan" name="plan"><option value="digital">Digital, ₹99</option><option value="plus" selected>Plus, ₹299</option><option value="family">Family, ₹699</option></select></label>
+<label>Use it on<select id="use" name="use"><option>Car</option><option>Bike or scooter</option><option>Bag or other item</option></select></label>
+<label class="check"><input type="checkbox" required><span>I agree that Raahgir may use these details to contact me about my QR.</span></label>
+<button type="submit">Sign up · साइन अप</button>
+<p id="out" role="status"></p>
+</form>
+</div></section>
+
+<section id="faq"><div class="w">
+<h2>Questions · <span lang="hi">सवाल</span></h2>
+<details><summary>Does the person scanning need an app?</summary><p>No. A smartphone camera is enough.</p></details>
+<details><summary>Will they see my phone number?</summary><p>No. They only see the contact options you have allowed.</p></details>
+<details><summary>Does Raahgir send roadside help or an ambulance?</summary><p>No. Raahgir connects people. It does not dispatch services. In an emergency in India, call 112.</p></details>
+</div></section>
+</main>
+
+<footer><div class="w"><strong>Raahgir</strong> · Connecting people during small, everyday emergencies.<br><span lang="hi">रोज़ की छोटी मुश्किलों में, एक स्कैन से संपर्क।</span></div></footer>
+
+<script>
+const bs=document.querySelectorAll('button[data-m]'),r=document.getElementById('reply');
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));r.textContent=b.dataset.m+' (Demo only, nothing is sent.)'}));
+
+// Paste your form service URL here to receive sign-ups on your own hosting.
+const SIGNUP_URL='';
+const f=document.getElementById('f'),c=document.getElementById('contact'),out=document.getElementById('out');
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('plan').value=a.dataset.plan}));
+f.querySelectorAll('[name=via]').forEach(x=>x.addEventListener('change',()=>{
+const m=x.value==='mobile';c.value='';c.type=m?'tel':'email';c.inputMode=m?'numeric':'email';c.autocomplete=m?'tel-national':'email';
+if(m)c.pattern='[6-9][0-9]{9}';else c.removeAttribute('pattern');
+document.getElementById('cl').textContent=m?'Mobile number (10 digits)':'Email address'}));
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(!SIGNUP_URL){out.textContent='Preview only: sign-ups are not open yet. Your details were not saved or sent.';return}
+out.textContent='Sending…';
+try{const r=await fetch(SIGNUP_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+if(!r.ok)throw 0;f.reset();f.querySelector('[name=via]').dispatchEvent(new Event('change'));out.textContent='Thank you. We have received your sign-up.'}
+catch{out.textContent='Sign-up did not go through. Please try again.'}});
+</script>
+
+</body></html>
